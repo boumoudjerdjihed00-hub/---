@@ -1,0 +1,1223 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هيدرو-أوراس AI | اللقاء الوطني للنوادي العلمية - بومرداس 2027</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#040914',
+                        emeraldGlow: '#10b981',
+                        cyanGlow: '#06b6d4',
+                        goldGlow: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* === Base & Scrollbar Styling === */
+        * {
+            font-family: 'Cairo', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #040914;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040914;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.35);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.6);
+        }
+
+        /* === Animated Ambient Background & Canvas === */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.22;
+            animation: orbFloat 18s ease-in-out infinite alternate;
+        }
+
+        .orb-emerald {
+            width: 480px;
+            height: 480px;
+            background: #10b981;
+            top: -120px;
+            right: -100px;
+        }
+
+        .orb-cyan {
+            width: 440px;
+            height: 440px;
+            background: #06b6d4;
+            bottom: -140px;
+            left: -100px;
+            animation-delay: -6s;
+        }
+
+        .orb-gold {
+            width: 340px;
+            height: 340px;
+            background: #f59e0b;
+            top: 45%;
+            left: 40%;
+            opacity: 0.10;
+            animation-delay: -11s;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -30px) scale(1.08); }
+            100% { transform: translate(-30px, 35px) scale(0.95); }
+        }
+
+        /* === Glassmorphism Cards === */
+        .glass-card {
+            background: rgba(10, 20, 38, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.32);
+            box-shadow: 0 12px 40px rgba(16, 185, 129, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .glass-header {
+            background: rgba(4, 9, 20, 0.82);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* === Navigation Tab Active Glow === */
+        .nav-tab {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-tab.active {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.16));
+            border-color: rgba(16, 185, 129, 0.55);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.22);
+        }
+
+        /* === Energy Flow SVG Animations === */
+        .flow-line {
+            stroke-dasharray: 10 10;
+            animation: dashFlow 1.4s linear infinite;
+        }
+        .flow-line-slow {
+            stroke-dasharray: 8 12;
+            animation: dashFlow 2.6s linear infinite;
+        }
+        .flow-line-paused {
+            stroke-dasharray: 4 10;
+            opacity: 0.25 !important;
+            animation: none;
+        }
+        @keyframes dashFlow {
+            to {
+                stroke-dashoffset: -40;
+            }
+        }
+
+        /* === AI Brain Pulse === */
+        @keyframes corePulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(16, 185, 129, 0.4), inset 0 0 15px rgba(6, 182, 212, 0.3); }
+            50% { box-shadow: 0 0 38px rgba(6, 182, 212, 0.7), inset 0 0 25px rgba(16, 185, 129, 0.5); }
+        }
+        .ai-pulse {
+            animation: corePulse 2.8s ease-in-out infinite;
+        }
+
+        /* === Custom Range Sliders === */
+        input[type="range"].cyber-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+        input[type="range"].cyber-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+            transition: transform 0.2s;
+        }
+        input[type="range"].cyber-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* === Scenario Button States === */
+        .scenario-btn.active-scenario {
+            transform: scale(1.02);
+            box-shadow: 0 0 26px rgba(16, 185, 129, 0.35);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* === Tab Section Fade === */
+        .tab-content {
+            display: none;
+            animation: fadeInUp 0.45s ease forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Neural Particles Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="ambient-orb orb-emerald"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-gold"></div>
+
+    <!-- Top Luxury Header -->
+    <header class="glass-header sticky top-0 z-50 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                
+                <!-- Brand / Logo -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/30 ai-pulse flex-shrink-0">
+                        <i class="fa-solid fa-atom text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-l from-white via-emerald-200 to-cyan-300 bg-clip-text text-transparent">
+                                هيدرو-أوراس AI
+                            </h1>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                بومرداس 2027
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 font-medium">
+                            النظام الذكي المتكامل للطاقة المتجددة، الهيدروجين الأخضر والزراعة الصحراوية
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live System Status & Clock -->
+                <div class="flex items-center gap-3 self-start md:self-center">
+                    <div id="global-status-badge" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-bold shadow-inner">
+                        <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span id="status-text">متصل • الوضع الذاتي نشط</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/70 border border-slate-700/60 text-slate-300 text-xs font-mono">
+                        <i class="fa-regular fa-clock text-cyan-400"></i>
+                        <span id="live-clock">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-2 mt-3 overflow-x-auto pb-1 no-scrollbar">
+                <button onclick="switchTab('overview')" data-tab="overview" class="nav-tab active flex items-center gap-2 px-4 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white text-sm font-bold whitespace-nowrap">
+                    <i class="fa-solid fa-gauge-high text-emerald-400"></i>
+                    لوحة التحكم الحية
+                </button>
+                <button onclick="switchTab('simulator')" data-tab="simulator" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white text-sm font-bold whitespace-nowrap">
+                    <i class="fa-solid fa-brain text-cyan-400"></i>
+                    محاكي الذكاء الاصطناعي
+                </button>
+                <button onclick="switchTab('agriculture')" data-tab="agriculture" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white text-sm font-bold whitespace-nowrap">
+                    <i class="fa-solid fa-seedling text-emerald-400"></i>
+                    الزراعة والمياه
+                </button>
+                <button onclick="switchTab('jury')" data-tab="jury" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white text-sm font-bold whitespace-nowrap">
+                    <i class="fa-solid fa-trophy text-amber-400"></i>
+                    عرض اللجنة والأثر
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================== -->
+        <!-- TAB 1: لوحة التحكم الحية (Live Overview) -->
+        <!-- ===================================================== -->
+        <section id="tab-overview" class="tab-content active space-y-6">
+
+            <!-- Alert Banner (Shown during Sandstorm/Night/Heat) -->
+            <div id="scenario-alert-banner" class="hidden glass-card rounded-2xl p-4 border-r-4 border-amber-400 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div id="banner-icon-box" class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 text-lg">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h4 id="banner-title" class="font-bold text-white text-sm sm:text-base">تنبيه النظام الذكي</h4>
+                        <p id="banner-desc" class="text-xs sm:text-sm text-slate-300">...</p>
+                    </div>
+                </div>
+                <button onclick="switchTab('simulator')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white whitespace-nowrap transition">
+                    تعديل المحاكي
+                </button>
+            </div>
+
+            <!-- 4 Prominent KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                
+                <!-- KPI 1: Solar Power -->
+                <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute -left-6 -top-6 w-24 h-24 rounded-full bg-amber-500/10 blur-2xl"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-slate-400">الطاقة الشمسية المولدة</span>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                            <i class="fa-solid fa-solar-panel text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-solar" class="text-3xl font-black text-white">142.8</span>
+                        <span class="text-sm font-bold text-amber-400">kW</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between text-xs">
+                        <span id="kpi-solar-trend" class="text-emerald-400 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-trend-up"></i> +18.4% كفاءة ثنائية الوجه
+                        </span>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Green Hydrogen -->
+                <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute -left-6 -top-6 w-24 h-24 rounded-full bg-cyan-500/10 blur-2xl"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-slate-400">إنتاج الهيدروجين الأخضر</span>
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                            <i class="fa-solid fa-flask-vial text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-h2" class="text-3xl font-black text-white">18.6</span>
+                        <span class="text-sm font-bold text-cyan-400">kg/h</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between text-xs">
+                        <span id="kpi-h2-trend" class="text-cyan-300 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-bolt"></i> خزانات H₂: <span id="kpi-h2-tank">84%</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Water Recycling -->
+                <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute -left-6 -top-6 w-24 h-24 rounded-full bg-emerald-500/10 blur-2xl"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-slate-400">كفاءة إعادة تدوير المياه</span>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-droplet text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-water" class="text-3xl font-black text-white">96.2</span>
+                        <span class="text-sm font-bold text-emerald-400">%</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between text-xs">
+                        <span class="text-emerald-300 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-recycle"></i> حلقة مغلقة • صفر هدر
+                        </span>
+                    </div>
+                </div>
+
+                <!-- KPI 4: Electrostatic Cleaning -->
+                <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+                    <div class="absolute -left-6 -top-6 w-24 h-24 rounded-full bg-purple-500/10 blur-2xl"></div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-slate-400">التنظيف الكهروستاتيكي للألواح</span>
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300">
+                            <i class="fa-solid fa-sparkles text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-clean" class="text-3xl font-black text-white">98</span>
+                        <span class="text-sm font-bold text-purple-300">%</span>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between text-xs">
+                        <span id="kpi-clean-status" class="text-purple-200 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-shield-halved"></i> جاهز ومفعّل تلقائياً
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Energy Flow Diagram + Chart Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                
+                <!-- Interactive Energy Flow Diagram (SVG) -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-diagram-project text-emerald-400"></i>
+                                مخطط تدفق الطاقة الحي
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-0.5">توجيه ديناميكي لحظي بواسطة خوارزميات التعلم المعزز (AI Dispatch)</p>
+                        </div>
+                        <span id="flow-mode-pill" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+                            توزيع ذروة الشمس
+                        </span>
+                    </div>
+
+                    <!-- Responsive SVG Diagram -->
+                    <div class="relative w-full flex-1 min-h-[270px] flex items-center justify-center rounded-xl bg-slate-950/60 border border-white/5 p-3 overflow-hidden">
+                        <svg viewBox="0 0 680 300" class="w-full h-auto max-h-[300px]">
+                            <defs>
+                                <linearGradient id="gradSolar" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#f59e0b" />
+                                    <stop offset="100%" stop-color="#10b981" />
+                                </linearGradient>
+                                <linearGradient id="gradH2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#10b981" />
+                                    <stop offset="100%" stop-color="#06b6d4" />
+                                </linearGradient>
+                                <linearGradient id="gradGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#10b981" />
+                                    <stop offset="100%" stop-color="#34d399" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Connection Lines -->
+                            <!-- Solar -> AI -->
+                            <path id="line-solar-ai" d="M 155 150 L 270 150" stroke="url(#gradSolar)" stroke-width="5" fill="none" class="flow-line" stroke-linecap="round"/>
+                            <!-- AI -> Electrolyzer/H2 -->
+                            <path id="line-ai-h2" d="M 410 130 C 460 130, 470 70, 520 70" stroke="url(#gradH2)" stroke-width="4.5" fill="none" class="flow-line" stroke-linecap="round"/>
+                            <!-- AI -> Smart Greenhouses -->
+                            <path id="line-ai-agro" d="M 410 150 L 520 150" stroke="url(#gradGreen)" stroke-width="4.5" fill="none" class="flow-line" stroke-linecap="round"/>
+                            <!-- AI -> Fuel Cell (Night Mode reverse/active) -->
+                            <path id="line-ai-fc" d="M 410 170 C 460 170, 470 230, 520 230" stroke="#06b6d4" stroke-width="4.5" fill="none" class="flow-line-slow" stroke-linecap="round"/>
+
+                            <!-- Node 1: Solar Agrivoltaics -->
+                            <g transform="translate(20, 100)">
+                                <rect width="135" height="100" rx="18" fill="rgba(245, 158, 11, 0.14)" stroke="#f59e0b" stroke-width="2"/>
+                                <text x="67" y="42" text-anchor="middle" fill="#fcd34d" font-size="22" font-family="FontAwesome">&#xf5ba;</text>
+                                <text x="67" y="68" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">ألواح شمسية</text>
+                                <text x="67" y="86" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="600" id="svg-solar-txt">142.8 kW</text>
+                            </g>
+
+                            <!-- Node 2: AI Controller (Center) -->
+                            <g transform="translate(270, 88)">
+                                <rect width="140" height="124" rx="24" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2.5"/>
+                                <text x="70" y="46" text-anchor="middle" fill="#34d399" font-size="28" font-family="FontAwesome">&#xf5dc;</text>
+                                <text x="70" y="76" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">عقل AI المركزي</text>
+                                <text x="70" y="96" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="700" id="svg-ai-txt">توزيع ذكي نشط</text>
+                                <text x="70" y="112" text-anchor="middle" fill="#94a3b8" font-size="9.5">Reinforcement Learning</text>
+                            </g>
+
+                            <!-- Node 3: Electrolyzer & H2 Tanks -->
+                            <g transform="translate(520, 26)">
+                                <rect width="140" height="82" rx="16" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="2"/>
+                                <text x="70" y="32" text-anchor="middle" fill="#67e8f9" font-size="18" font-family="FontAwesome">&#xf0c3;</text>
+                                <text x="70" y="54" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">محلل وخزانات H₂</text>
+                                <text x="70" y="71" text-anchor="middle" fill="#22d3ee" font-size="10.5" font-weight="700" id="svg-h2-txt">18.6 kg/h</text>
+                            </g>
+
+                            <!-- Node 4: Smart Greenhouses -->
+                            <g transform="translate(520, 118)">
+                                <rect width="140" height="68" rx="16" fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="2"/>
+                                <text x="70" y="27" text-anchor="middle" fill="#6ee7b7" font-size="17" font-family="FontAwesome">&#xf4d8;</text>
+                                <text x="70" y="48" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">البيوت البلاستيكية</text>
+                                <text x="70" y="61" text-anchor="middle" fill="#34d399" font-size="10" font-weight="600">ري + تبريد نشط</text>
+                            </g>
+
+                            <!-- Node 5: Hydrogen Fuel Cell -->
+                            <g transform="translate(520, 196)">
+                                <rect width="140" height="78" rx="16" fill="rgba(59, 130, 246, 0.14)" stroke="#38bdf8" stroke-width="2"/>
+                                <text x="70" y="30" text-anchor="middle" fill="#7dd3fc" font-size="18" font-family="FontAwesome">&#xf5df;</text>
+                                <text x="70" y="52" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">خلية الوقود H₂</text>
+                                <text x="70" y="68" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="700" id="svg-fc-txt">احتياطي جاهز</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 24h Live Chart.js Card -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-5 sm:p-6 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-chart-area text-cyan-400"></i>
+                                أداء 24 ساعة
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-0.5">مقارنة الإنتاج الشمسي، الهيدروجين، والاستهلاك</p>
+                        </div>
+                    </div>
+                    <div class="relative flex-1 min-h-[250px] w-full">
+                        <canvas id="energyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 2: محاكي الذكاء الاصطناعي (AI Demo Simulator) -->
+        <!-- ===================================================== -->
+        <section id="tab-simulator" class="tab-content space-y-6">
+            
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i>
+                            محاكي الذكاء الاصطناعي للعرض أمام اللجنة
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-1">
+                            اضغط على أي سيناريو مناخي لترى كيف يتخذ النظام قرارات ذاتية فورية بدون تدخل بشري
+                        </p>
+                    </div>
+                    <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 self-start">
+                        تحديث لحظي لجميع المؤشرات
+                    </span>
+                </div>
+
+                <!-- 4 Big Scenario Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    
+                    <button onclick="applyScenario('optimal')" id="btn-optimal" class="scenario-btn active-scenario text-right p-5 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-900/40 border border-emerald-500/40 hover:border-emerald-300 transition flex flex-col gap-2">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/25 flex items-center justify-center text-emerald-300 text-xl">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <h3 class="font-extrabold text-white text-base">وضع عادي (ذروة الشمس)</h3>
+                        <p class="text-xs text-slate-300">أقصى توليد شمسي + تخزين فائض الطاقة على شكل هيدروجين أخضر H₂.</p>
+                    </button>
+
+                    <button onclick="applyScenario('sandstorm')" id="btn-sandstorm" class="scenario-btn text-right p-5 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-900/40 border border-amber-500/40 hover:border-amber-300 transition flex flex-col gap-2">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/25 flex items-center justify-center text-amber-300 text-xl">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <h3 class="font-extrabold text-white text-base">عاصفة رملية (أدرار/ورقلة)</h3>
+                        <p class="text-xs text-slate-300">تفعيل التنظيف الكهروستاتيكي الآلي وتعديل زاوية الألواح للحماية.</p>
+                    </button>
+
+                    <button onclick="applyScenario('night')" id="btn-night" class="scenario-btn text-right p-5 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-900/40 border border-blue-500/40 hover:border-blue-300 transition flex flex-col gap-2">
+                        <div class="w-11 h-11 rounded-xl bg-blue-500/25 flex items-center justify-center text-blue-300 text-xl">
+                            <i class="fa-solid fa-moon"></i>
+                        </div>
+                        <h3 class="font-extrabold text-white text-base">الوضع الليلي (انعدام الشمس)</h3>
+                        <p class="text-xs text-slate-300">تحويل التغذية تلقائياً إلى خلية وقود الهيدروجين لاستقلالية 100%.</p>
+                    </button>
+
+                    <button onclick="applyScenario('heatwave')" id="btn-heatwave" class="scenario-btn text-right p-5 rounded-2xl bg-gradient-to-br from-rose-500/20 to-red-900/40 border border-rose-500/40 hover:border-rose-300 transition flex flex-col gap-2">
+                        <div class="w-11 h-11 rounded-xl bg-rose-500/25 flex items-center justify-center text-rose-300 text-xl">
+                            <i class="fa-solid fa-temperature-high"></i>
+                        </div>
+                        <h3 class="font-extrabold text-white text-base">موجة حر وجفاف</h3>
+                        <p class="text-xs text-slate-300">رفع التظليل الذكي وتكثيف رذاذ التبريد وإعادة تدوير المياه.</p>
+                    </button>
+                </div>
+
+                <!-- Sliders + Live AI Decision Log -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    
+                    <!-- Manual Control Sliders -->
+                    <div class="lg:col-span-5 bg-slate-950/60 border border-white/10 rounded-2xl p-5 space-y-6">
+                        <h3 class="font-extrabold text-white text-base flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-emerald-400"></i>
+                            التحكم اليدوي بالمتغيرات البيئية
+                        </h3>
+
+                        <!-- Slider 1 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-slate-300"><i class="fa-solid fa-sun text-amber-400 ml-1"></i> شدة الإشعاع الشمسي</span>
+                                <span id="val-irradiance" class="text-amber-300 font-mono">920 W/m²</span>
+                            </div>
+                            <input type="range" id="slider-irradiance" min="0" max="1100" value="920" class="cyber-slider" oninput="handleManualSlider('irradiance', this.value)">
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-slate-300"><i class="fa-solid fa-smog text-orange-400 ml-1"></i> نسبة الغبار على الألواح</span>
+                                <span id="val-dust" class="text-orange-300 font-mono">8%</span>
+                            </div>
+                            <input type="range" id="slider-dust" min="0" max="100" value="8" class="cyber-slider" oninput="handleManualSlider('dust', this.value)">
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-slate-300"><i class="fa-solid fa-water text-cyan-400 ml-1"></i> رطوبة التربة</span>
+                                <span id="val-soil" class="text-cyan-300 font-mono">68%</span>
+                            </div>
+                            <input type="range" id="slider-soil" min="10" max="100" value="68" class="cyber-slider" oninput="handleManualSlider('soil', this.value)">
+                        </div>
+                    </div>
+
+                    <!-- Live AI Decision Log -->
+                    <div class="lg:col-span-7 bg-slate-950/70 border border-white/10 rounded-2xl p-5 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-extrabold text-white text-base flex items-center gap-2">
+                                <i class="fa-solid fa-terminal text-cyan-400"></i>
+                                سجل قرارات الذكاء الاصطناعي (AI Live Log)
+                            </h3>
+                            <button onclick="clearLog()" class="text-xs text-slate-400 hover:text-white transition">
+                                <i class="fa-regular fa-trash-can ml-1"></i> مسح السجل
+                            </button>
+                        </div>
+                        <div id="ai-log-container" class="flex-1 max-h-[260px] overflow-y-auto space-y-2.5 pl-2">
+                            <!-- Logs injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 3: الزراعة والمياه (Agrivoltaics & Water Loop) -->
+        <!-- ===================================================== -->
+        <section id="tab-agriculture" class="tab-content space-y-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Closed-Loop Water Circular Gauge -->
+                <div class="lg:col-span-4 glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+                    <h3 class="text-lg font-extrabold text-white mb-1">صفر مياه مهدرة</h3>
+                    <p class="text-xs text-slate-400 mb-6">حلقة مائية مغلقة بالتكثيف وإعادة التدوير</p>
+                    
+                    <div class="relative w-48 h-48 flex items-center justify-center">
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,0.08)" stroke-width="11" fill="none"/>
+                            <circle id="water-gauge-circle" cx="60" cy="60" r="50" stroke="url(#gaugeGrad)" stroke-width="11" fill="none"
+                                    stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="12.5" style="transition: stroke-dashoffset 0.8s ease;"/>
+                            <defs>
+                                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#10b981" />
+                                    <stop offset="100%" stop-color="#06b6d4" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="water-gauge-text" class="text-4xl font-black text-white">96%</span>
+                            <span class="text-xs font-bold text-emerald-400 mt-1">كفاءة الاسترجاع</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 w-full grid grid-cols-2 gap-3 text-xs">
+                        <div class="bg-slate-950/60 rounded-xl p-3 border border-white/5">
+                            <span class="block text-slate-400">مياه مكثفة يومياً</span>
+                            <span class="text-base font-black text-cyan-300">1,450 L</span>
+                        </div>
+                        <div class="bg-slate-950/60 rounded-xl p-3 border border-white/5">
+                            <span class="block text-slate-400">وفر مقارنة بالري العادي</span>
+                            <span class="text-base font-black text-emerald-300">88%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Greenhouse Zones -->
+                <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    
+                    <!-- Zone A -->
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">القطاع أ</span>
+                                <i class="fa-solid fa-leaf text-emerald-400 text-lg"></i>
+                            </div>
+                            <h4 class="font-extrabold text-white text-base mb-1">خضروات ورقية وطماطم</h4>
+                            <p class="text-xs text-slate-400 mb-4">تحت الألواح ثنائية الوجه (تظليل 45%)</p>
+                            
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">الحرارة</span>
+                                    <span class="font-bold text-white" id="zoneA-temp">24.2 °C</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">الرطوبة</span>
+                                    <span class="font-bold text-cyan-300" id="zoneA-hum">66%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">صحة المحصول</span>
+                                    <span class="font-bold text-emerald-400">ممتازة (98%)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-300">الري الذكي</span>
+                            <button onclick="toggleIrrigation('A')" id="toggle-A" class="w-12 h-6 rounded-full bg-emerald-500 p-1 transition flex items-center justify-start">
+                                <span class="w-4 h-4 rounded-full bg-white shadow"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Zone B -->
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-bold">القطاع ب</span>
+                                <i class="fa-solid fa-seedling text-cyan-400 text-lg"></i>
+                            </div>
+                            <h4 class="font-extrabold text-white text-base mb-1">نباتات عطرية وفراولة</h4>
+                            <p class="text-xs text-slate-400 mb-4">تحكم رذاذي بالتكثيف الليلي</p>
+                            
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">الحرارة</span>
+                                    <span class="font-bold text-white" id="zoneB-temp">22.8 °C</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">الرطوبة</span>
+                                    <span class="font-bold text-cyan-300" id="zoneB-hum">72%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">صحة المحصول</span>
+                                    <span class="font-bold text-emerald-400">جيدة جداً (94%)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-300">الري الذكي</span>
+                            <button onclick="toggleIrrigation('B')" id="toggle-B" class="w-12 h-6 rounded-full bg-emerald-500 p-1 transition flex items-center justify-start">
+                                <span class="w-4 h-4 rounded-full bg-white shadow"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Zone C -->
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">القطاع ج</span>
+                                <i class="fa-solid fa-wheat-awn text-amber-400 text-lg"></i>
+                            </div>
+                            <h4 class="font-extrabold text-white text-base mb-1">كتلة حيوية لإنتاج H₂</h4>
+                            <p class="text-xs text-slate-400 mb-4">مخلفات زراعية للهيدروجين البيولوجي</p>
+                            
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">الحرارة</span>
+                                    <span class="font-bold text-white" id="zoneC-temp">26.0 °C</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">الرطوبة</span>
+                                    <span class="font-bold text-cyan-300" id="zoneC-hum">58%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">صحة المحصول</span>
+                                    <span class="font-bold text-emerald-400">ممتازة (96%)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-300">الري الذكي</span>
+                            <button onclick="toggleIrrigation('C')" id="toggle-C" class="w-12 h-6 rounded-full bg-slate-600 p-1 transition flex items-center justify-end">
+                                <span class="w-4 h-4 rounded-full bg-white shadow"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- TAB 4: عرض اللجنة والأثر (Jury Pitch & Impact) -->
+        <!-- ===================================================== -->
+        <section id="tab-jury" class="tab-content space-y-6">
+            
+            <div class="glass-card rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold mb-4">
+                    <i class="fa-solid fa-award"></i>
+                    ملف التقييم أمام اللجنة العلمية • جامعة أمحمد بوقرة بومرداس 2027
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mb-3">
+                    لماذا يستحق مشروع <span class="bg-gradient-to-l from-emerald-400 to-cyan-400 bg-clip-text text-transparent">هيدرو-أوراس AI</span> العلامة الكاملة؟
+                </h2>
+                <p class="text-slate-300 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
+                    أول منظومة جزائرية ذكية مغلقة تدمج بين الزراعة الشمسية (Agrivoltaics)، إنتاج الهيدروجين الأخضر والبيولوجي، والتنظيف الكهروستاتيكي المقاوم لعواصف الجنوب بقيادة الذكاء الاصطناعي.
+                </p>
+            </div>
+
+            <!-- 4 Big Impact Numbers -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card rounded-2xl p-6 text-center border-b-4 border-emerald-400">
+                    <div class="text-4xl sm:text-5xl font-black text-emerald-400 mb-2">+45%</div>
+                    <div class="text-sm font-bold text-white">كفاءة الطاقة</div>
+                    <div class="text-xs text-slate-400 mt-1">مقارنة بالأنظمة التقليدية</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center border-b-4 border-cyan-400">
+                    <div class="text-4xl sm:text-5xl font-black text-cyan-400 mb-2">0%</div>
+                    <div class="text-sm font-bold text-white">انبعاثات كربونية</div>
+                    <div class="text-xs text-slate-400 mt-1">طاقة نظيفة ومستدامة</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center border-b-4 border-amber-400">
+                    <div class="text-4xl sm:text-5xl font-black text-amber-400 mb-2">+30%</div>
+                    <div class="text-sm font-bold text-white">إنتاجية المحاصيل</div>
+                    <div class="text-xs text-slate-400 mt-1">في المناطق الصحراوية الجافة</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center border-b-4 border-purple-400">
+                    <div class="text-4xl sm:text-5xl font-black text-purple-400 mb-2">100%</div>
+                    <div class="text-sm font-bold text-white">استقلالية عن الشبكة</div>
+                    <div class="text-xs text-slate-400 mt-1">تشغيل ليلي بخلية الوقود H₂</div>
+                </div>
+            </div>
+
+            <!-- Unique Innovations List -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 text-xl flex-shrink-0">
+                        <i class="fa-solid fa-broom"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-white text-base mb-1">التنظيف الكهروستاتيكي التلقائي للألواح</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            يطرد الغبار والرمال في ولايات الجنوب (أدرار، ورقلة، تمنراست) دون استهلاك قطرة ماء واحدة، مما يحمي الألواح ويرفع المردود.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 text-xl flex-shrink-0">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-white text-base mb-1">التحكم بالتعلم المعزز (Reinforcement Learning)</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            يتنبأ بالطقس ويقرر لحظياً متى يخزن الطاقة في الهيدروجين، متى يشغل خلية الوقود، ومتى يوجه المياه للمحاصيل بأعلى جدوى اقتصادية.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl flex-shrink-0">
+                        <i class="fa-solid fa-droplet-slash"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-white text-base mb-1">نظام زراعي ومائي مغلق الحلقة</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            الألواح تظلل النباتات وتقلل التبخر، بينما تعيد المستشعرات تكثيف الرطوبة واسترجاع 96% من المياه لإعادة استخدامها في الري الدقيق.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-300 text-xl flex-shrink-0">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-white text-base mb-1">التكامل بين الهيدروجين الأخضر والبيولوجي</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            استثمار فائض الطاقة الشمسية في التحليل الكهربائي إلى جانب تحويل المخلفات الزراعية إلى هيدروجين حيوي مستدام.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-4 text-center text-xs text-slate-500">
+        مشروع <span class="text-emerald-400 font-bold">هيدرو-أوراس AI</span> • اللقاء الوطني للنوادي العلمية حول تنمية الأفكار المبتكرة في الطاقات المتجددة - بومرداس 2027
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        /* =========================================================
+           1. Animated Neural Particle Background Canvas
+        ========================================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.radius = Math.random() * 2 + 0.8;
+                this.color = Math.random() > 0.5 ? 'rgba(16, 185, 129, 0.45)' : 'rgba(6, 182, 212, 0.45)';
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(60, Math.floor(window.innerWidth / 25));
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(16, 185, 129, ${0.12 * (1 - dist / 130)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        /* =========================================================
+           2. Live Clock
+        ========================================================= */
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-GB');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        /* =========================================================
+           3. Navigation Tabs Switcher
+        ========================================================= */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('tab-' + tabId).classList.add('active');
+            const activeBtn = document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        /* =========================================================
+           4. Chart.js 24-Hour Performance Chart
+        ========================================================= */
+        const chartCtx = document.getElementById('energyChart').getContext('2d');
+        const labels24h = ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'];
+
+        const energyChart = new Chart(chartCtx, {
+            type: 'line',
+            data: {
+                labels: labels24h,
+                datasets: [
+                    {
+                        label: 'الطاقة الشمسية (kW)',
+                        data: [0, 0, 28, 98, 145, 132, 45, 0],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.14)',
+                        borderWidth: 2.5,
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'إنتاج الهيدروجين (×5)',
+                        data: [10, 12, 22, 65, 95, 84, 30, 14],
+                        borderColor: '#06b6d4',
+                        backgroundColor: 'rgba(6, 182, 212, 0.12)',
+                        borderWidth: 2.5,
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'استهلاك الشبكة الداخلية (kW)',
+                        data: [38, 35, 42, 55, 62, 58, 48, 40],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        tension: 0.4,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#cbd5e1',
+                            font: { family: 'Cairo', weight: 'bold', size: 11 }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#94a3b8', font: { size: 10 } },
+                        grid: { color: 'rgba(255,255,255,0.04)' }
+                    },
+                    y: {
+                        ticks: { color: '#94a3b8', font: { size: 10 } },
+                        grid: { color: 'rgba(255,255,255,0.06)' }
+                    }
+                }
+            }
+        });
+
+        /* =========================================================
+           5. AI Decision Log Helper
+        ========================================================= */
+        function addLog(message, type = 'info') {
+            const container = document.getElementById('ai-log-container');
+            const now = new Date().toLocaleTimeString('en-GB');
+            const colors = {
+                info: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-200',
+                success: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200',
+                warning: 'border-amber-500/40 bg-amber-500/10 text-amber-200',
+                danger: 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+            };
+            const icons = {
+                info: 'fa-circle-info text-cyan-400',
+                success: 'fa-circle-check text-emerald-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                danger: 'fa-shield-virus text-rose-400'
+            };
+
+            const entry = document.createElement('div');
+            entry.className = `p-3 rounded-xl border text-xs sm:text-sm flex items-start justify-between gap-3 ${colors[type]}`;
+            entry.innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <i class="fa-solid ${icons[type]} mt-0.5"></i>
+                    <span class="font-semibold leading-snug">${message}</span>
+                </div>
+                <span class="font-mono text-[10px] opacity-75 whitespace-nowrap">${now}</span>
+            `;
+            container.prepend(entry);
+        }
+
+        function clearLog() {
+            document.getElementById('ai-log-container').innerHTML = '';
+            addLog('تم مسح السجل. نظام هيدرو-أوراس AI يراقب المؤشرات الحية...', 'info');
+        }
+
+        /* =========================================================
+           6. AI Scenarios Controller
+        ========================================================= */
+        function applyScenario(mode) {
+            document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active-scenario'));
+            document.getElementById('btn-' + mode).classList.add('active-scenario');
+
+            const banner = document.getElementById('scenario-alert-banner');
+            const statusBadge = document.getElementById('global-status-badge');
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+
+            const lineSolar = document.getElementById('line-solar-ai');
+            const lineH2 = document.getElementById('line-ai-h2');
+            const lineFc = document.getElementById('line-ai-fc');
+
+            if (mode === 'optimal') {
+                setKPIs(142.8, 18.6, 96.2, 98, '84%', 'توزيع ذروة الشمس', 'احتياطي جاهز');
+                setSliders(920, 8, 68);
+                banner.classList.add('hidden');
+                statusBadge.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-bold';
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping';
+                statusText.textContent = 'متصل • الوضع الذاتي نشط';
+                lineSolar.classList.remove('flow-line-paused');
+                lineH2.classList.remove('flow-line-paused');
+                lineFc.classList.add('flow-line-paused');
+                addLog('تم تفعيل وضع ذروة الشمس: توجيه 60% من الفائض الشمسي لإنتاج الهيدروجين الأخضر H₂.', 'success');
+            } 
+            else if (mode === 'sandstorm') {
+                setKPIs(54.2, 4.1, 95.0, 100, '79%', 'وضع الحماية من الغبار', 'دعم جزئي نشط');
+                setSliders(340, 86, 55);
+                banner.classList.remove('hidden');
+                banner.className = 'glass-card rounded-2xl p-4 border-r-4 border-amber-400 flex items-center justify-between gap-4';
+                document.getElementById('banner-title').textContent = 'تنبيه: عاصفة رملية مرصودة (أدرار/ورقلة)';
+                document.getElementById('banner-desc').textContent = 'تم تشغيل التنظيف الكهروستاتيكي التلقائي للألواح بنسبة 100% دون استهلاك ماء.';
+                statusBadge.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 text-xs sm:text-sm font-bold';
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping';
+                statusText.textContent = 'تنبيه • حماية من عاصفة رملية';
+                lineSolar.classList.remove('flow-line-paused');
+                lineH2.classList.add('flow-line-paused');
+                lineFc.classList.remove('flow-line-paused');
+                addLog('رصد عاصفة رملية! تم تفعيل التنظيف الكهروستاتيكي للألواح وتعديل زاوية التوجيه لتقليل التلف.', 'warning');
+            } 
+            else if (mode === 'night') {
+                setKPIs(0.0, 0.0, 97.5, 98, '71%', 'الوضع الليلي (خلية الوقود)', 'تغذية نشطة 42 kW');
+                setSliders(0, 10, 74);
+                banner.classList.remove('hidden');
+                banner.className = 'glass-card rounded-2xl p-4 border-r-4 border-blue-400 flex items-center justify-between gap-4';
+                document.getElementById('banner-title').textContent = 'الوضع الليلي نشط (انعدام الإشعاع الشمسي)';
+                document.getElementById('banner-desc').textContent = 'تحوّل النظام ذاتياً إلى خلية وقود الهيدروجين H₂ لإبقاء البيوت البلاستيكية تعمل باستقلالية 100%.';
+                statusBadge.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-500/50 text-blue-300 text-xs sm:text-sm font-bold';
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-blue-400 animate-ping';
+                statusText.textContent = 'وضع ليلي • خلية وقود H₂ نشطة';
+                lineSolar.classList.add('flow-line-paused');
+                lineH2.classList.add('flow-line-paused');
+                lineFc.classList.remove('flow-line-paused');
+                addLog('انعدام الإشعاع الشمسي: التبديل السلس إلى خلية وقود الهيدروجين لضمان استقلالية 100% عن الشبكة.', 'info');
+            } 
+            else if (mode === 'heatwave') {
+                setKPIs(158.4, 14.2, 96.8, 99, '88%', 'موجة حر وتبريد ذكي', 'احتياطي جاهز');
+                setSliders(1050, 18, 42);
+                banner.classList.remove('hidden');
+                banner.className = 'glass-card rounded-2xl p-4 border-r-4 border-rose-400 flex items-center justify-between gap-4';
+                document.getElementById('banner-title').textContent = 'تحذير: موجة حر وجفاف مرتفعة';
+                document.getElementById('banner-desc').textContent = 'تم رفع زاوية التظليل الشمسي وتشغيل رذاذ التبريد المسترجع لحماية المحاصيل.';
+                statusBadge.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/20 border border-rose-500/50 text-rose-300 text-xs sm:text-sm font-bold';
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping';
+                statusText.textContent = 'تنبيه • تبريد وتظليل أقصى';
+                lineSolar.classList.remove('flow-line-paused');
+                lineH2.classList.remove('flow-line-paused');
+                lineFc.classList.add('flow-line-paused');
+                addLog('رصد موجة حر شديدة: تفعيل أقصى تظليل بالألواح + تشغيل حلقة تكثيف الرذاذ لتبريد القطاعات الزراعية.', 'danger');
+            }
+        }
+
+        function setKPIs(solar, h2, water, clean, tank, flowLabel, fcTxt) {
+            document.getElementById('kpi-solar').textContent = solar.toFixed(1);
+            document.getElementById('svg-solar-txt').textContent = solar.toFixed(1) + ' kW';
+            document.getElementById('kpi-h2').textContent = h2.toFixed(1);
+            document.getElementById('svg-h2-txt').textContent = h2.toFixed(1) + ' kg/h';
+            document.getElementById('kpi-water').textContent = water.toFixed(1);
+            document.getElementById('kpi-clean').textContent = clean;
+            document.getElementById('kpi-h2-tank').textContent = tank;
+            document.getElementById('flow-mode-pill').textContent = flowLabel;
+            document.getElementById('svg-fc-txt').textContent = fcTxt;
+
+            // Update circular water gauge
+            document.getElementById('water-gauge-text').textContent = Math.round(water) + '%';
+            const offset = 314.16 - (314.16 * water) / 100;
+            document.getElementById('water-gauge-circle').style.strokeDashoffset = offset;
+        }
+
+        function setSliders(irr, dust, soil) {
+            document.getElementById('slider-irradiance').value = irr;
+            document.getElementById('val-irradiance').textContent = irr + ' W/m²';
+            document.getElementById('slider-dust').value = dust;
+            document.getElementById('val-dust').textContent = dust + '%';
+            document.getElementById('slider-soil').value = soil;
+            document.getElementById('val-soil').textContent = soil + '%';
+        }
+
+        function handleManualSlider(type, value) {
+            if (type === 'irradiance') {
+                document.getElementById('val-irradiance').textContent = value + ' W/m²';
+                const estSolar = (value * 0.155).toFixed(1);
+                document.getElementById('kpi-solar').textContent = estSolar;
+                document.getElementById('svg-solar-txt').textContent = estSolar + ' kW';
+            } else if (type === 'dust') {
+                document.getElementById('val-dust').textContent = value + '%';
+                if (value > 60) {
+                    document.getElementById('kpi-clean').textContent = '100';
+                    addLog(`ارتفاع الغبار إلى ${value}%: النظام يفعّل التنظيف الكهروستاتيكي فوراً.`, 'warning');
+                }
+            } else if (type === 'soil') {
+                document.getElementById('val-soil').textContent = value + '%';
+                if (value < 35) {
+                    addLog(`انخفاض رطوبة التربة (${value}%): تشغيل مضخات الري الذكي بالقطاعات.`, 'info');
+                }
+            }
+        }
+
+        /* =========================================================
+           7. Greenhouse Irrigation Toggles
+        ========================================================= */
+        const irrigationState = { A: true, B: true, C: false };
+        function toggleIrrigation(zone) {
+            irrigationState[zone] = !irrigationState[zone];
+            const btn = document.getElementById('toggle-' + zone);
+            if (irrigationState[zone]) {
+                btn.className = 'w-12 h-6 rounded-full bg-emerald-500 p-1 transition flex items-center justify-start';
+                addLog(`تم تشغيل الري الذكي في القطاع (${zone}).`, 'success');
+            } else {
+                btn.className = 'w-12 h-6 rounded-full bg-slate-600 p-1 transition flex items-center justify-end';
+                addLog(`تم إيقاف الري الذكي مؤقتاً في القطاع (${zone}).`, 'info');
+            }
+        }
+
+        // Initial Boot Log
+        window.onload = function() {
+            addLog('تم تشغيل منظومة هيدرو-أوراس AI بنجاح. جميع المستشعرات متصلة والوضع الذاتي نشط.', 'success');
+            addLog('جاهز للعرض أمام اللجنة العلمية • اللقاء الوطني للنوادي العلمية - بومرداس 2027.', 'info');
+        };
+    </script>
+</body>
+</html>
+```
