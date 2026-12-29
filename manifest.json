@@ -1,0 +1,27 @@
+{
+  "name": "Hydro-Aurès AI",
+  "short_name": "Hydro-Aurès",
+  "description": "نظام ذكي متكامل لإنتاج الطاقة المتجددة والهيدروجين الأخضر والزراعة الصحراوية - بومرداس 2027",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060d1f",
+  "theme_color": "#060d1f",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
