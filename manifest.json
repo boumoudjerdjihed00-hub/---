@@ -12,13 +12,13 @@
   "dir": "rtl",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "./1798582201998.jpg",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon.png",
+      "src": "./1798582201998.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
